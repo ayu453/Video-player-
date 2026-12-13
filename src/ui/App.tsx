@@ -20,6 +20,8 @@ export default function App() {
   const parallax = useRef(new Parallax());
   const fileInput = useRef<HTMLInputElement>(null);
   const [items, setItems] = useState<MediaItem[]>([]);
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
   const [index, setIndex] = useState(-1);
   const [gyro, setGyro] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -58,7 +60,7 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => () => items.forEach(item => URL.revokeObjectURL(item.url)), []);
+  useEffect(() => () => itemsRef.current.forEach(item => URL.revokeObjectURL(item.url)), []);
 
   useEffect(() => {
     const player = media.current;
