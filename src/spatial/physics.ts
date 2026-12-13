@@ -1,0 +1,1 @@
+export const clamp=(v:number,a=-1,b=1)=>Math.max(a,Math.min(b,v));export const damp=(a:number,b:number,dt:number,lambda=12)=>a+(b-a)*(1-Math.exp(-lambda*dt/1000));export function spring(x:number,target:number,v:number,dt:number){const t=Math.min(dt,32)/1000;const a=(target-x)*180-v*22;v+=a*t;return{x:x+v*t,v}}

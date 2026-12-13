@@ -1,0 +1,1 @@
+export function capabilities(){const c=document.createElement('canvas');const gl=!!(c.getContext('webgl2')||c.getContext('webgl'));return{webgl:gl,cores:navigator.hardwareConcurrency||2,memory:(navigator as Navigator&{deviceMemory?:number}).deviceMemory||2,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches}}

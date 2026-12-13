@@ -1,0 +1,1 @@
+import{clamp,damp}from'./physics';export class Parallax{private x=0;private y=0;private tx=0;private ty=0;input(x:number,y:number){this.tx=clamp(x);this.ty=clamp(y)}update(dt:number){this.x=damp(this.x,this.tx,dt);this.y=damp(this.y,this.ty,dt);return{x:this.x*7,y:-this.y*5}}reset(){this.tx=this.ty=0}}

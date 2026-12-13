@@ -1,29 +1,11 @@
 # NOVA — Spatial Media Player
 
-NOVA is a local-first browser media player with a spatial interface.
+Experimental local-first media player with a Three.js spatial Web interface and Android Media3 playback shell.
 
-## Run locally
-Open `index.html` in a modern browser, or serve this folder over HTTP:
+## Web
+`npm install` then `npm run dev`. Vite serves `app.html`. Build: `npm run build`. Existing `index.html` remains a standalone browser MVP.
 
-```bash
-python -m http.server 8080
-```
+## Android
+Open `android/` in Android Studio (JDK 17, SDK 35), sync Gradle and run. Playback uses AndroidX Media3 and supported device codecs.
 
-Then visit `http://localhost:8080`.
-
-## Features
-- Local video/audio selection, multi-file playlist and drag-and-drop.
-- Native browser playback, seek, mute, fullscreen, picture-in-picture and playback speed.
-- External WebVTT and SRT subtitle loading.
-- Pointer parallax and device-orientation response where supported.
-- Responsive glass UI, reduced-motion support and offline app-shell caching.
-- Media files are handled locally with object URLs; files are not uploaded.
-
-## Compatibility
-Playback depends on browser/device codec support. Accepting a file does not guarantee its codec can be decoded. Some MKV/AVI files and codecs may require a dedicated native decoder not included in this web edition.
-
-## Deploy
-Publish the repository root with GitHub Pages (Settings → Pages → Deploy from a branch → `main` → `/(root)`). The service worker requires HTTPS or localhost.
-
-## Scope
-This is the NOVA Web Edition MVP. It is not an Android application and does not yet include a native Media3/FFmpeg engine, cloud sync, transcoding, or exhaustive format support.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for modules and known limitations. Codec support is device-dependent; this is not a production-certified release and has not yet passed build/device testing.
